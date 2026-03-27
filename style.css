@@ -1,0 +1,448 @@
+/* Reset de margens e paddings para todos os elementos */
+* {
+  margin: 0;
+  /* Remove margens padrão */
+  padding: 0;
+  /* Remove paddings padrão */
+  box-sizing: border-box;
+  /* Inclui padding e border no cálculo da largura/altura */
+}
+
+/* Variáveis CSS para cores e configurações globais */
+:root {
+  --color-primary: #e50914;
+  /* Cor vermelha principal da Netflix */
+  --color-secondary: #221f1f;
+  /* Cor secundária escura */
+  --color-dark: #0f0f0f;
+  /* Cor de fundo muito escura */
+  --color-light: #ffffff;
+  /* Cor branca */
+  --color-gray: #808080;
+  /* Cor cinza */
+  --transition: all 0.3s ease;
+  /* Transição suave para todas as propriedades */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+  /* Família de fontes moderna */
+}
+
+/* Comportamento de rolagem suave para toda a página */
+html {
+  scroll-behavior: smooth;
+  /* Rolagem suave ao navegar */
+}
+
+/* Estilos para o corpo da página */
+body {
+  background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-secondary) 100%);
+  /* Gradiente de fundo escuro */
+  color: var(--color-light);
+  /* Cor do texto branca */
+  font-family: var(--font-family);
+  /* Família de fontes definida */
+  min-height: 100vh;
+  /* Altura mínima de 100% da viewport */
+  overflow-x: hidden;
+  /* Esconde overflow horizontal */
+}
+
+/* Container principal da página */
+main {
+  display: flex;
+  /* Usa flexbox para layout */
+  flex-direction: column;
+  /* Itens em coluna */
+  align-items: center;
+  /* Centraliza itens horizontalmente */
+  justify-content: flex-start;
+  /* Alinha itens no topo */
+  min-height: 100vh;
+  /* Altura mínima de 100% da viewport */
+  padding: 3rem 2rem 2rem;
+  /* Padding: topo 3rem, laterais 2rem, baixo 2rem */
+}
+
+/* Cabeçalho da página */
+header {
+  text-align: center; /* Centraliza o texto */
+  margin-bottom: 3rem; /* Margem inferior de 3rem */
+  animation: slideDown 0.8s ease; /* Animação de entrada deslizando para baixo */
+}
+
+/* Título principal */
+header h1 {
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  /* Tamanho responsivo entre 2rem e 3.5rem */
+  font-weight: 700;
+  /* Peso da fonte bold */
+  letter-spacing: -0.05em;
+  /* Espaçamento entre letras reduzido */
+  margin-bottom: 0.5rem;
+  /* Margem inferior de 0.5rem */
+  background: linear-gradient(135deg, var(--color-light) 0%, var(--color-light) 70%, var(--color-gray) 100%);
+  /* Gradiente de texto */
+  -webkit-background-clip: text;
+  /* Clipa o fundo ao texto (webkit) */
+  -webkit-text-fill-color: transparent;
+  /* Preenche o texto com transparência (webkit) */
+  background-clip: text;
+  /* Clipa o fundo ao texto */
+}
+
+/* Subtítulo do cabeçalho */
+header p {
+  font-size: 1.125rem;
+  /* Tamanho da fonte de 1.125rem */
+  color: var(--color-gray);
+  /* Cor cinza */
+  font-weight: 400;
+  /* Peso normal */
+  letter-spacing: 0.02em;
+  /* Espaçamento entre letras leve */
+}
+
+/* Botão de alternância de tema */
+#theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--color-light);
+  transition: var(--transition);
+  z-index: 10;
+}
+
+#theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Container dos perfis */
+.profiles {
+  display: grid;
+  /* Usa grid para layout */
+  grid-template-columns: repeat(4, 1fr);
+  /* Sempre 4 colunas iguais */
+  gap: 1.5rem;
+  /* Espaço entre itens de 1.5rem */
+  max-width: 400px;
+  /* Largura máxima reduzida para 400px */
+  place-items: center;
+  /* Centraliza itens na grid */
+  place-self: center;
+  /* Centraliza o container */
+  animation: fadeInUp 0.8s ease 0.2s both;
+  /* Animação de entrada fade up com delay */
+}
+
+/* Estilo para cada perfil */
+.profile {
+  cursor: pointer;
+  /* Cursor de ponteiro ao passar o mouse */
+  group: profile / toggleItem;
+  /* Propriedade experimental para agrupamento */
+}
+
+/* Figura do perfil (container da imagem) */
+.profile figure {
+  position: relative;
+  /* Posicionamento relativo para elementos filhos */
+  aspect-ratio: 1;
+  /* Proporção 1:1 (quadrado) */
+  border-radius: 0.5rem;
+  /* Bordas arredondadas */
+  overflow: hidden;
+  /* Esconde conteúdo que ultrapassa */
+  background: var(--color-secondary);
+  /* Fundo escuro */
+  border: 1px solid transparent;
+  /* Borda transparente fina */
+  transition: var(--transition);
+  /* Transição suave */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  /* Sombra escura */
+}
+
+/* Efeito hover na figura */
+.profile:hover figure {
+  transform: scale(1.05);
+  /* Aumenta ligeiramente o tamanho */
+  border-color: var(--color-light);
+  /* Borda branca */
+  box-shadow: 0 12px 32px rgba(229, 9, 20, 0.4);
+  /* Sombra vermelha */
+}
+
+/* Efeito ativo na figura */
+.profile:active figure {
+  transform: scale(0.98);
+  /* Diminui ligeiramente o tamanho */
+}
+
+/* Imagem do perfil */
+.profile img {
+  width: 100%;
+  /* Largura total do container */
+  height: 100%;
+  /* Altura total do container */
+  object-fit: cover;
+  /* Cobre o container mantendo proporção */
+  display: block;
+  /* Remove espaço extra abaixo da imagem */
+  transition: var(--transition);
+  /* Transição suave */
+  filter: brightness(0.8);
+  /* Brilho reduzido */
+}
+
+/* Efeito hover na imagem */
+.profile:hover img {
+  filter: brightness(1);
+  /* Brilho normal */
+}
+
+/* Legenda da imagem */
+.profile figcaption {
+  position: absolute;
+  /* Posicionamento absoluto */
+  bottom: 0;
+  /* No fundo */
+  left: 0;
+  /* À esquerda */
+  right: 0;
+  /* À direita */
+  padding: 1rem;
+  /* Padding interno de 1rem */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  /* Gradiente de fundo */
+  font-size: 1rem;
+  /* Tamanho da fonte */
+  font-weight: 600;
+  /* Peso semi-bold */
+  text-align: center;
+  /* Centraliza o texto */
+  letter-spacing: 0.03em;
+  /* Espaçamento entre letras */
+  opacity: 0;
+  /* Inicialmente invisível */
+  transition: var(--transition);
+  /* Transição suave */
+  transform: translateY(1rem);
+  /* Desloca para baixo */
+}
+
+/* Efeito hover na legenda */
+.profile:hover figcaption {
+  opacity: 1;
+  /* Torna visível */
+  transform: translateY(0);
+  /* Move para posição normal */
+}
+
+/* Animação de deslizar para baixo */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    /* Invisível */
+    transform: translateY(-2rem);
+    /* Deslocado para cima */
+  }
+
+  to {
+    opacity: 1;
+    /* Visível */
+    transform: translateY(0);
+    /* Posição normal */
+  }
+}
+
+/* Estilos para light mode */
+.light-mode {
+  --color-primary: #e50914; /* Mantém vermelho */
+  --color-secondary: #f5f5f5; /* Fundo claro */
+  --color-dark: #ffffff; /* Branco */
+  --color-light: #000000; /* Preto */
+  --color-gray: #333333; /* Cinza escuro */
+}
+
+/* Ajustes para light mode */
+.light-mode body {
+  background: linear-gradient(135deg, var(--color-secondary) 0%, #e0e0e0 100%);
+  color: var(--color-light);
+}
+
+.light-mode header h1 {
+  background: linear-gradient(135deg, var(--color-light) 0%, var(--color-gray) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.light-mode .profile figcaption {
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.9), transparent);
+}
+
+.light-mode .profile figure {
+  background: var(--color-secondary);
+  border-color: var(--color-gray);
+}
+
+.light-mode .profile:hover figure {
+  border-color: var(--color-primary);
+  box-shadow: 0 12px 32px rgba(229, 9, 20, 0.4);
+}
+
+/* Estilos responsivos para telas menores que 768px */
+@media (max-width: 768px) {
+  main {
+    padding: 1.5rem;
+    /* Padding reduzido */
+  }
+
+  header {
+    margin-bottom: 2rem;
+    /* Margem inferior reduzida */
+  }
+
+  header h1 {
+    font-size: 2rem;
+    /* Tamanho fixo de 2rem */
+  }
+
+  header p {
+    font-size: 1rem;
+    /* Tamanho fixo de 1rem */
+  }
+
+  .profiles {
+    gap: 1.5rem;
+    /* Gap mantido */
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    /* Colunas responsivas até 1fr */
+  }
+}
+
+/* Estilos responsivos para tablets (769px a 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  main {
+    padding: 2rem 2rem 2rem;
+    /* Padding intermediário */
+  }
+
+  header {
+    margin-bottom: 2.5rem;
+    /* Margem intermediária */
+  }
+
+  .profiles {
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 colunas para tablets */
+    max-width: 700px;
+    /* Largura ajustada */
+    gap: 1.5rem;
+    /* Gap mantido */
+  }
+}
+
+/* Estilos responsivos para telas grandes (acima de 1024px) */
+@media (min-width: 1025px) {
+  main {
+    padding: 4rem 3rem 3rem;
+    /* Padding maior para telas grandes */
+  }
+
+  header {
+    margin-bottom: 3.5rem;
+    /* Margem maior */
+  }
+
+  .profiles {
+    max-width: 900px;
+    /* Largura maior para telas grandes */
+    gap: 2rem;
+    /* Gap maior */
+  }
+}
+
+/* Estilos responsivos para telas menores que 480px */
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.5rem;
+    /* Tamanho reduzido para 1.5rem */
+  }
+
+  header p {
+    font-size: 0.875rem;
+    /* Tamanho reduzido para 0.875rem */
+  }
+
+  .profiles {
+    gap: 1rem;
+    /* Gap reduzido */
+    grid-template-columns: repeat(2, 1fr);
+    /* Duas colunas verticais para perfis */
+    max-width: none;
+    /* Remove largura máxima */
+  }
+
+  .profile {
+    width: auto;
+    /* Largura automática */
+  }
+
+  #theme-toggle {
+    font-size: 0.8rem;
+    /* Tamanho menor para dispositivos móveis */
+    top: 0.5rem;
+    /* Posição ajustada */
+    right: 0.5rem;
+    /* Posição ajustada */
+  }
+}
+
+/* Estilos para o botão Gerenciar perfis */
+.manage-btn {
+  margin-top: 2rem; /* Um pouco mais abaixo */
+  border: none; /* Sem bordas */
+  background: none; /* Sem fundo */
+  color: var(--color-gray); /* Cor cinza */
+  font-size: 30px; /* Tamanho 30px */
+  cursor: pointer; /* Cursor de ponteiro */
+  transition: var(--transition); /* Transição suave */
+}
+
+.manage-btn:hover {
+  color: var(--color-light); /* Cor clara ao passar o mouse */
+}
+
+/* Estilos responsivos para telas muito pequenas (abaixo de 320px) */
+@media (max-width: 320px) {
+  main {
+    padding: 1rem;
+    /* Padding mínimo */
+  }
+
+  header {
+    margin-bottom: 1.5rem;
+    /* Margem mínima */
+  }
+
+  header h1 {
+    font-size: 1.25rem;
+    /* Tamanho ainda menor */
+  }
+
+  header p {
+    font-size: 0.75rem;
+    /* Tamanho ainda menor */
+  }
+
+  .profiles {
+    gap: 0.75rem;
+    /* Gap mínimo */
+    grid-template-columns: 1fr;
+    /* 1 coluna para telas muito pequenas */
+  }
+}
